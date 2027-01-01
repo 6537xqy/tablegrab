@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TableGrab · 表抓</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <img src="../icons/icon48.png" alt="" width="22" height="22" />
+      <span class="brand-name">TableGrab <em>表抓</em></span>
+    </div>
+    <span class="ver">v1.0.0</span>
+  </header>
+
+  <main>
+    <section id="loading" class="state">正在扫描这个页面的表格…</section>
+    <section id="error" class="state state--error" hidden>
+      <p id="error-text">这个页面暂时读不了呢</p>
+      <p class="state-hint">浏览器内置页面是不允许扩展读取的哦，换一个普通网页试试～</p>
+    </section>
+    <section id="empty" class="state" hidden>
+      <p>这一页没有找到像表格的 &lt;table&gt; 呢</p>
+      <p class="state-hint">有些网站用 div 画表格，这种暂时抓不到；如果表格是滚动加载的，先把页面滑到底再试一次～</p>
+    </section>
+
+    <section id="content" hidden>
+      <div class="summary" id="summary"></div>
+      <div class="chips" id="chips"></div>
+
+      <div class="preview-wrap">
+        <table class="preview" id="preview"></table>
+      </div>
+      <p class="preview-note" id="preview-note"></p>
+
+      <div class="actions">
+        <button class="btn btn--primary" data-fmt="csv">复制 CSV</button>
+        <button class="btn" data-fmt="tsv">复制 TSV</button>
+        <button class="btn" data-fmt="markdown">复制 Markdown</button>
+        <button class="btn" data-fmt="json">复制 JSON</button>
+      </div>
+      <div class="actions actions--second">
+        <button class="btn btn--ghost" id="download">下载 .csv 文件（Excel 可直接打开）</button>
+      </div>
+
+      <p class="footnote">合并单元格已经按行列展开；Markdown / JSON 用第一行当表头。</p>
+    </section>
+  </main>
+
+  <script src="core/tables.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
