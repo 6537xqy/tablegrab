@@ -1,0 +1,13 @@
+{
+  "name": "tablegrab",
+  "version": "1.0.0",
+  "private": true,
+  "description": "TableGrab · 表抓 — 网页表格一键导出 CSV / TSV / Markdown / JSON",
+  "scripts": {
+    "test": "node --test tests/run-tests.mjs"
+  },
+  "devDependencies": {
+    "jsdom": "^31.3.0"
+  },
+  "license": "MIT"
+}
